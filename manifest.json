@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Hide Google AI Sidebar",
+  "version": "1.0.0",
+  "description": "Hides the Google AI Mode sidebar on Google Search and Google homepage, and reclaims layout space.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hide-google-ai-sidebar@l8sztta.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/*",
+        "https://www.google.co.uk/*",
+        "https://www.google.ca/*",
+        "https://www.google.com.au/*",
+        "https://www.google.de/*",
+        "https://www.google.fr/*",
+        "https://www.google.es/*",
+        "https://www.google.it/*",
+        "https://www.google.nl/*",
+        "https://www.google.co.jp/*",
+        "https://www.google.co.in/*",
+        "https://www.google.com.br/*",
+        "https://www.google.com.mx/*"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

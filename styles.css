@@ -1,0 +1,33 @@
+/* hide the AI sidebar */
+body > [data-below-delight],
+body > div > div:has(> div[jsaction*="aimOpenThreadsView"]) {
+  display: none !important;
+}
+
+/* remove empty gap/slide transition */
+body:has([data-below-delight]) {
+  padding-left: 0px !important;
+  transition: none !important;
+}
+
+body > div:has(> div > div[jsaction*="aimOpenThreadsView"]) {
+  margin-left: 0px !important;
+  transition: none !important;
+}
+
+/* restore the clickable Google logo/search bar alignment */
+body:has(> [data-below-delight]) .logo {
+  display: inline !important;
+  visibility: visible !important;
+}
+
+body:has(> [data-below-delight]) div[style*="z-index:"]:has(> div#searchform) {
+  left: unset !important;
+}
+
+@media (min-width: 1000px) {
+  body:has(> [data-below-delight]) div#searchform {
+    padding-left: 136px !important;
+    width: calc(100% - 136px) !important;
+  }
+}
